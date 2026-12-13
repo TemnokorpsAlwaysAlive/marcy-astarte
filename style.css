@@ -11,21 +11,20 @@ body {
 body {
   min-height: 100vh;
   overflow-x: hidden;
+  color: #fff0da;
   background:
-    radial-gradient(circle at 50% 40%, #c35b51 0 8%, transparent 32%),
-    radial-gradient(circle at 15% 20%, #5a090c 0 2%, transparent 18%),
-    radial-gradient(circle at 85% 80%, #5a090c 0 2%, transparent 18%),
-    #210203;
+    linear-gradient(rgba(27, 2, 3, .38), rgba(27, 2, 3, .72)),
+    url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fart.ngfiles.com%2Fimages%2F2053000%2F2053444_steveadmin_living-wall-flesh-wallpaper-frames.png%3Ff1630614143&f=1&nofb=1&ipt=ac0150eeccf038b8cb08aa910225e31883d34293ebc78c57b44c33af0882d237&ipo=images")
+      center / cover fixed no-repeat,
+    #230304;
   font-family: "Caveat", cursive;
 }
 
 .scene {
-  position: relative;
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 70px 30px;
-  isolation: isolate;
+  padding: 64px 24px;
 }
 
 .flesh-wall {
@@ -33,20 +32,16 @@ body {
   width: min(820px, 88vw);
   min-height: 720px;
   padding: 68px 95px 62px;
-  border: 5px solid #5b090b;
+  border: 5px solid rgba(91, 9, 11, .9);
   border-radius: 42% 38% 46% 36% / 8% 7% 10% 9%;
-  background:
-    radial-gradient(ellipse at 10% 20%, #8c1d20 0 3%, transparent 3.5%),
-    radial-gradient(ellipse at 74% 15%, #d46c62 0 4%, transparent 4.5%),
-    radial-gradient(ellipse at 35% 80%, #9d2527 0 5%, transparent 5.5%),
-    repeating-radial-gradient(circle at 20% 30%, rgba(255,170,154,.12) 0 2px, transparent 3px 12px),
-    linear-gradient(135deg, #a72d30, #c64f4b 18%, #9e2428 42%, #bc4643 68%, #751416);
+  background: rgba(92, 13, 14, .43);
   box-shadow:
-    inset 0 0 90px #4d080a,
-    inset 30px 0 60px rgba(255,126,112,.18),
-    inset -30px 0 60px rgba(51,3,5,.46),
-    0 35px 70px rgba(0,0,0,.72),
-    0 0 0 12px #360506;
+    inset 0 0 90px rgba(77, 8, 10, .92),
+    inset 30px 0 60px rgba(255, 126, 112, .12),
+    inset -30px 0 60px rgba(51, 3, 5, .48),
+    0 35px 70px rgba(0, 0, 0, .72),
+    0 0 0 12px rgba(54, 5, 6, .72);
+  backdrop-filter: blur(2px);
   transform: rotate(-.4deg);
   z-index: 2;
 }
@@ -61,25 +56,26 @@ body {
 h1 {
   margin: 0;
   color: #f1d2bd;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(46px, 8vw, 78px);
-  line-height: .9;
+  font-family: "Caveat", cursive;
+  font-size: clamp(52px, 8vw, 82px);
+  line-height: .82;
   letter-spacing: -.04em;
   text-shadow:
     3px 3px 0 #65090c,
     -2px 2px 0 #d66b60,
     7px 8px 15px #350305;
-  transform: rotate(1deg);
+  transform: rotate(2deg);
 }
 
 .subtitle {
-  margin: 14px 0 0;
+  margin: 18px 0 0;
   color: #ffe1d0;
-  font-size: clamp(26px, 4vw, 38px);
+  font-family: "Caveat", cursive;
+  font-size: clamp(28px, 4vw, 40px);
   font-weight: 700;
   letter-spacing: .12em;
   text-shadow: 2px 3px 0 #62090c;
-  transform: rotate(-3deg);
+  transform: rotate(-4deg);
 }
 
 .vein {
@@ -87,22 +83,21 @@ h1 {
   height: 8px;
   margin: 24px auto 20px;
   border-top: 2px solid #681014;
-  border-bottom: 1px solid rgba(244,155,139,.42);
+  border-bottom: 1px solid rgba(244, 155, 139, .42);
   border-radius: 50%;
   transform: rotate(.8deg);
-  box-shadow: 0 5px 8px rgba(70,5,7,.38);
+  box-shadow: 0 5px 8px rgba(70, 5, 7, .38);
 }
 
 .text {
   position: relative;
   z-index: 5;
-  color: #fff1dc;
   font-size: clamp(21px, 3.2vw, 29px);
-  line-height: 1.12;
+  line-height: 1.08;
   text-align: left;
   text-shadow:
     1px 2px 0 #5d090b,
-    2px 3px 5px rgba(65,4,6,.9);
+    3px 4px 7px rgba(38, 2, 3, .95);
   transform: rotate(-.7deg);
 }
 
@@ -110,9 +105,12 @@ h1 {
   margin: 0 0 20px;
 }
 
-.text p:last-child {
-  margin-bottom: 0;
-  transform: rotate(.8deg);
+.text p:nth-child(1) {
+  transform: rotate(.35deg);
+}
+
+.text p:nth-child(2) {
+  transform: rotate(-.9deg);
 }
 
 .text strong {
@@ -131,7 +129,7 @@ h1 {
   background: #dfcbb2;
   box-shadow:
     inset 0 0 12px #756b5b,
-    0 8px 12px rgba(51,3,5,.55);
+    0 8px 12px rgba(51, 3, 5, .55);
   transform: rotate(-24deg);
 }
 
@@ -170,7 +168,7 @@ h1 {
   background: radial-gradient(ellipse at center, #240204 0 28%, #4b090b 29% 48%, #b33b38 49% 68%, #6e1113 69%);
   box-shadow:
     inset 0 12px 18px #170102,
-    0 12px 15px rgba(50,2,4,.7);
+    0 12px 15px rgba(50, 2, 4, .7);
 }
 
 .mouth::before,
@@ -181,7 +179,7 @@ h1 {
   right: 10px;
   height: 24px;
   background: repeating-linear-gradient(90deg, transparent 0 12px, #f3e0bd 13px 21px, transparent 22px 27px);
-  clip-path: polygon(0 0,100% 0,91% 100%,82% 12%,73% 100%,64% 12%,55% 100%,46% 12%,37% 100%,28% 12%,19% 100%,10% 12%,0 100%);
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 82% 12%, 73% 100%, 64% 12%, 55% 100%, 46% 12%, 37% 100%, 28% 12%, 19% 100%, 10% 12%, 0 100%);
 }
 
 .mouth::before {
@@ -205,32 +203,6 @@ h1 {
   transform: rotate(-28deg) scale(.78);
 }
 
-#copy-button {
-  position: absolute;
-  z-index: 12;
-  left: 50%;
-  bottom: 18px;
-  min-width: 170px;
-  transform: translateX(-50%) rotate(-1deg);
-  border: 2px solid #4f0709;
-  border-radius: 50%;
-  padding: 10px 20px;
-  color: #fff0da;
-  background: #741214;
-  box-shadow:
-    inset 0 0 12px #3b0507,
-    0 8px 12px rgba(45,2,4,.65);
-  font-family: "Caveat", cursive;
-  font-size: 21px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#copy-button:hover {
-  background: #92201f;
-  transform: translateX(-50%) rotate(1deg) scale(1.03);
-}
-
 @media (max-width: 650px) {
   .scene {
     padding: 34px 12px;
@@ -239,7 +211,7 @@ h1 {
   .flesh-wall {
     width: calc(100vw - 24px);
     min-height: 0;
-    padding: 48px 30px 78px;
+    padding: 48px 30px;
   }
 
   h1 {
