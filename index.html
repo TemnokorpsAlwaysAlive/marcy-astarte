@@ -4,261 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ars Carmesii</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    html, body {
-      min-height: 100%;
-      margin: 0;
-    }
-
-    body {
-      color: #241311;
-      background:
-        radial-gradient(circle at 50% 38%, transparent 0 15%, rgba(40,8,7,.28) 70%, rgba(12,2,2,.92) 100%),
-        linear-gradient(135deg, #160606, #280909 48%, #120303);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    .scene {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 72px 24px 88px;
-    }
-
-    .grimoire {
-      position: relative;
-      width: min(720px, 86vw);
-      min-height: 640px;
-      padding: 58px 70px 48px;
-      border: 2px solid #4d3321;
-      outline: 1px solid rgba(75,42,24,.8);
-      outline-offset: -10px;
-      background:
-        radial-gradient(circle at 18% 24%, rgba(111,69,38,.14) 0 2px, transparent 3px),
-        radial-gradient(circle at 73% 68%, rgba(91,54,29,.18) 0 1px, transparent 2px),
-        repeating-linear-gradient(89deg, transparent 0 34px, rgba(91,63,36,.035) 35px 36px),
-        #d4b98a;
-      box-shadow:
-        0 28px 60px rgba(0,0,0,.75),
-        0 0 0 8px rgba(58,31,17,.42),
-        inset 0 0 90px rgba(91,48,24,.48),
-        inset 0 0 18px rgba(58,38,24,.8);
-      clip-path: polygon(1% 1%,99% 0,100% 97%,96% 100%,3% 99%,0 96%);
-    }
-
-    .grimoire::before,
-    .grimoire::after {
-      content: "";
-      position: absolute;
-      z-index: 4;
-      width: 150px;
-      height: 85px;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 20% 55%, #b99a7f 0 4%, #6e090d 5% 12%, #9d1519 13% 20%, transparent 21%),
-        radial-gradient(ellipse at 58% 48%, #7c1012 0 12%, #3b0507 13% 20%, transparent 21%);
-      filter: drop-shadow(0 5px 4px rgba(28,4,4,.7));
-    }
-
-    .grimoire::before {
-      left: -28px;
-      top: 18%;
-      transform: rotate(22deg);
-      border-radius: 70% 20% 80% 20%;
-    }
-
-    .grimoire::after {
-      right: -38px;
-      bottom: 18%;
-      transform: rotate(-28deg);
-      border-radius: 20% 70% 20% 80%;
-    }
-
-    .header {
-      text-align: center;
-    }
-
-    .sigil {
-      margin: 0 0 2px;
-      color: #6f080e;
-      font-size: 26px;
-      line-height: 1;
-    }
-
-    h1 {
-      margin: 0;
-      color: #5d1114;
-      font-size: clamp(42px, 7vw, 68px);
-      line-height: .96;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-      text-shadow: 0 2px 0 #e0c49a, 1px 3px 0 rgba(74,23,20,.18);
-    }
-
-    .subtitle {
-      margin: 10px 0 0;
-      color: #7a1719;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: .38em;
-      text-transform: uppercase;
-    }
-
-    .rule {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 30px;
-      margin: 18px 0 12px;
-    }
-
-    .rule::before,
-    .rule::after {
-      content: "";
-      display: block;
-      width: 44%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #702326);
-    }
-
-    .rule::after {
-      transform: scaleX(-1);
-    }
-
-    .rule span {
-      width: 8px;
-      height: 8px;
-      margin: 0 10px;
-      transform: rotate(45deg);
-      background: #702326;
-    }
-
-    .text {
-      font-size: clamp(18px, 2.25vw, 21px);
-      line-height: 1.52;
-      text-align: justify;
-    }
-
-    .text p {
-      margin: 0 0 22px;
-      text-indent: 28px;
-    }
-
-    .text p:first-child::first-letter {
-      float: left;
-      margin: 4px 8px 0 0;
-      color: #741014;
-      font-size: 58px;
-      line-height: .72;
-    }
-
-    .text strong {
-      color: #621018;
-    }
-
-    .rule.bottom {
-      margin: 6px 0 14px;
-    }
-
-    #copy-button {
-      display: block;
-      min-width: 164px;
-      margin: 0 auto;
-      border: 1px solid #5d1a1a;
-      border-radius: 2px;
-      padding: 10px 18px;
-      color: #e8d2a7;
-      background: #681018;
-      box-shadow:
-        inset 0 0 0 3px #3d080b,
-        0 4px 10px rgba(53,29,18,.35);
-      font-family: Georgia, serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: .15s;
-    }
-
-    #copy-button:hover {
-      transform: translateY(-2px);
-      background: #811720;
-    }
-
-    @media (max-width:650px) {
-      .scene {
-        padding: 34px 12px 50px;
-      }
-
-      .grimoire {
-        width: calc(100vw - 24px);
-        min-height: 0;
-        padding: 42px 28px 36px;
-      }
-
-      h1 {
-        font-size: clamp(38px,13vw,52px);
-      }
-
-      .subtitle {
-        font-size: 14px;
-      }
-
-      .text {
-        font-size: 17px;
-        line-height: 1.48;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="scene">
-    <article class="grimoire">
+    <article class="flesh-wall">
       <header class="header">
-        <p class="sigil">✦</p>
         <h1>Ars Carmesii</h1>
         <p class="subtitle">Berserker</p>
       </header>
 
-      <div class="rule"><span></span></div>
+      <div class="vein"></div>
 
       <section class="text">
-        <p><strong>Desenvolvida por Marcy Darkwood durante o isolamento</strong>, a Ars Carmesii transforma o corpo numa extensão do poder paranormal. Sangue, ossos, nervos e membros podem ser moldados e usados de formas incomuns, como se cada parte respondesse diretamente à sua vontade. A técnica representa o ápice do elemento biológico convertido em força de combate, sem ferramentas ou limitações morais.</p>
+        <p>
+          <strong>Desenvolvida por Marcy Darkwood durante o isolamento</strong>, a Ars Carmesii transforma o corpo numa extensão do poder paranormal. Sangue, ossos, nervos e membros podem ser moldados e usados de formas incomuns, como se cada parte respondesse diretamente à sua vontade. A técnica representa o ápice do elemento biológico convertido em força de combate, sem ferramentas ou limitações morais.
+        </p>
 
-        <p>O estilo não se limita ao sangue; ele combina diferentes manifestações corporais, cada uma com sua própria forma e função. Sangue pode ganhar consistência e mudar de forma; ossos podem assumir formatos rígidos; nervos podem se estender como fios; e os membros podem se desprender e agir como entidades por um curto período. Em conjunto, essas habilidades tornam a Ars Carmesii versátil e imprevisível, permitindo que Marcy adapte o próprio corpo à situação, em troca de claro, a própria vitalidade em risco pelos ferimentos.</p>
+        <p>
+          O estilo não se limita ao sangue; Ele combina diferentes manifestações corporais, cada uma com sua própria forma e função. Sangue pode ganhar consistência e mudar de forma; Ossos podem assumir formatos rígidos; Nervos podem se estender como fios; e os membros podem se desprender e agir como entidades por um curto período. Em conjunto, essas habilidades tornam a Ars Carmesii versátil e imprevisível, permitindo que Marcy adapte o próprio corpo à situação, em troca de claro, a própria vitalidade em risco pelos ferimentos.
+        </p>
       </section>
 
-      <div class="rule bottom"><span></span></div>
-      <button id="copy-button" type="button"><span>Copiar texto</span></button>
+      <div class="eye eye-one"></div>
+      <div class="eye eye-two"></div>
+      <div class="mouth mouth-one"></div>
+      <div class="mouth mouth-two"></div>
+
+      <button id="copy-button" type="button">
+        <span>Copiar texto</span>
+      </button>
     </article>
   </main>
 
-  <script>
-    const copyButton = document.querySelector("#copy-button");
-
-    copyButton.addEventListener("click", async () => {
-      const text = [
-        "**Ars Carmesii (Berserker)**",
-        "",
-        "Desenvolvida por Marcy Darkwood durante o isolamento, a Ars Carmesii transforma o corpo numa extensão do poder paranormal. Sangue, ossos, nervos e membros podem ser moldados e usados de formas incomuns, como se cada parte respondesse diretamente à sua vontade. A técnica representa o ápice do elemento biológico convertido em força de combate, sem ferramentas ou limitações morais.",
-        "",
-        "O estilo não se limita ao sangue; Ele combina diferentes manifestações corporais, cada uma com sua própria forma e função. Sangue pode ganhar consistência e mudar de forma; Ossos podem assumir formatos rígidos; Nervos podem se estender como fios; e os membros podem se desprender e agir como entidades por um curto período. Em conjunto, essas habilidades tornam a Ars Carmesii versátil e imprevisível, permitindo que Marcy adapte o próprio corpo à situação, em troca de claro, a própria vitalidade em risco pelos ferimentos."
-      ].join("\n");
-
-      try {
-        await navigator.clipboard.writeText(text);
-        copyButton.querySelector("span").textContent = "Copiado";
-      } catch {
-        copyButton.querySelector("span").textContent = "Falha ao copiar";
-      }
-
-      setTimeout(() => {
-        copyButton.querySelector("span").textContent = "Copiar texto";
-      }, 1800);
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
