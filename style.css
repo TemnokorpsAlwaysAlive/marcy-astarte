@@ -30,6 +30,35 @@ body {
   padding: 64px 24px;
   transition: padding 1.2s ease;
 }
+@font-face {
+  font-family: "Simbiot";
+  src: url("https://raw.githubusercontent.com/RobertKadak/GameCamp-2025/main/ui/simbiot-personal-use/Simbiot.ttf");
+}
+
+@font-face {
+  font-family: "Dr Caligari";
+  src: url("https://raw.githubusercontent.com/TheWhiteCanvas/StealthHorror/main/Assets/Fonts/DrCaligari.ttf");
+}
+
+body,
+h1,
+.subtitle {
+  font-family: "Simbiot", cursive;
+}
+
+.purification {
+  color: #ffd800;
+  font-family: "Dr Caligari", cursive;
+  text-transform: none;
+}
+
+body.purified {
+  background:
+    linear-gradient(rgba(255, 253, 248, .84), rgba(255, 253, 248, .84)),
+    url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fen-academic.com%2Fpictures%2Fenwiki%2F65%2FAstaroth.svg&f=1&nofb=1&ipt=acaa1db655dc9b9830785836afb7b67ee8dd4f7dd16d896763686d508d4ccbd8&ipo=images")
+      center / min(720px, 70vw) auto no-repeat fixed,
+    #fffdf8;
+}
 .header {
   position: relative;
   z-index: 5;
